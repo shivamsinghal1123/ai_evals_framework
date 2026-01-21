@@ -1,0 +1,275 @@
+# Generative AI Evaluation Configuration
+# ======================================
+
+# Inherit from default config
+extends: "default_config.yaml"
+
+# Evaluation type
+evaluation_type: "generative"
+
+# AI Service Configuration
+ai:
+  # OpenAI Configuration
+  openai:
+    api_key: "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6IkdyR2VuTWlpWEhYREx4UlFPQ0otWXhBUXZtNCJ9.eyJhdWQiOiI2OTZlNmU2Zi03NjYxLTYzNjMtNjU3Mi0zYTY0MzIzNjY1NjMiLCJleHAiOjM3MDMyNDQ4MDYsImlhdCI6MTc0MzY5MjgwNiwiaXNzIjoidHJ1ZWZvdW5kcnkuY29tIiwic3ViIjoiY205MWhvYmpwMHNjMTAxdXAxYzY0NzlwNSIsImp0aSI6IjAxYzE4YWUxLWNkMTctNGYyYi04OGY4LTM1ZWM1MTllNjY2YyIsInN1YmplY3RTbHVnIjoiaW50ZXJuYWwtZGV2ZWxvcGVyLXZhIiwidXNlcm5hbWUiOiJpbnRlcm5hbC1kZXZlbG9wZXItdmEiLCJ1c2VyVHlwZSI6InNlcnZpY2VhY2NvdW50Iiwic3ViamVjdFR5cGUiOiJzZXJ2aWNlYWNjb3VudCIsInRlbmFudE5hbWUiOiJpbm5vdmFjY2VyIiwicm9sZXMiOltdLCJhcHBsaWNhdGlvbklkIjoiNjk2ZTZlNmYtNzY2MS02MzYzLTY1NzItM2E2NDMyMzY2NTYzIn0.ns3WUkewZs3l3JwV5auWWnUn7e7A7ZFVR2PEUSAuLVyhKGLL1pd470SvyCGMD0gj2olZ2vSEx2UR1zsbsO40bj9PNRyMx83MJtV2VQOKWtjmFTIjgsjgj7mLl0Rc9meq617ghkkqUsvR6Xg5QEEg5P8ENP5Gc86_9pH5DBNUc1Ev0F2vLdzgrB-cDZ26dyGBhsdjrlszqeOQxVG3hkMqKY_KSW9bUXy3iCIIZ4GpVisQ5ZYLqZcpzAettR-AWA3YaT53Ykk2fElR9ZfW0KreTPw3xBJLLJ4kHlH3cTw160Kamf3VtK7tQtUzeBgCNgv_daRT7-39ymscx4nW_isl_A"
+    model: "openai/gpt-4o-mini"
+    base_url: "https://truefoundry.innovaccer.com/api/llm/api/inference/openai/"
+    max_tokens: 1000
+    temperature: 0.7
+    timeout: 30
+    
+
+# Generative AI specific settings
+generative:
+  # Data requirements
+  data:
+    required_columns: ["reference", "generated"]
+    optional_columns: ["prompt", "latency", "token_count"]
+    min_text_length: 1
+    max_text_length: 50000
+    
+  # Column mappings
+  columns:
+    reference_column: "reference"
+    generated_column: "generated"
+    prompt_column: "prompt"  # Optional
+    latency_column: "latency"  # Optional
+    
+  # Text preprocessing
+  text_processing:
+    normalize_whitespace: true
+    strip_text: true
+    lowercase_for_metrics: false  # Keep original case for most metrics
+    remove_special_chars: false
+    
+  # Metrics configuration
+  metrics:
+    # Text generation metrics
+    text_generation:
+      # BLEU scores
+      bleu:
+        enabled: true
+        max_n: 4
+        smoothing_function: "method1"
+        
+      # ROUGE scores  
+      rouge:
+        enabled: true
+        variants: ["rouge1", "rouge2", "rougeL"]
+        use_stemmer: true
+        
+      # METEOR score
+      meteor:
+        enabled: true
+        alpha: 0.9
+        beta: 3.0
+        gamma: 0.5
+        
+      # BERTScore
+      bertscore:
+        enabled: true
+        model_type: "microsoft/deberta-xlarge-mnli"
+        device: "cpu"  # Options: "cpu", "cuda"
+        batch_size: 64
+        
+    # Semantic similarity metrics
+    semantic:
+      enabled: true
+      
+      # Sentence embeddings
+      sentence_embeddings:
+        model: "all-MiniLM-L6-v2"  # Sentence transformer model
+        similarity_metric: "cosine"
+        
+      # Coherence analysis
+      coherence:
+        enabled: true
+        window_size: 3
+        
+    # Diversity metrics
+    diversity:
+      enabled: true
+      
+      # N-gram diversity
+      ngram_diversity:
+        max_n: 3
+        
+      # Vocabulary analysis
+      vocabulary:
+        compute_ttr: true  # Type-token ratio
+        compute_mtld: false  # Measure of textual lexical diversity
+        
+      # Inter-text diversity
+      inter_text:
+        enabled: true
+        similarity_threshold: 0.8
+        
+    # Fluency metrics
+    fluency:
+      enabled: true
+      
+      # Language model perplexity
+      perplexity:
+        enabled: false  # Requires language model
+        model_name: "gpt2"
+        
+      # Readability metrics
+      readability:
+        enabled: true
+        metrics: ["flesch_reading_ease", "automated_readability_index"]
+        
+      # Grammar and style
+      grammar:
+        enabled: false  # Requires external tools
+        
+    # Content quality metrics
+    content_quality:
+      # Factual accuracy
+      factual_accuracy:
+        enabled: false  # Requires fact database
+        
+      # Relevance
+      relevance:
+        enabled: true
+        use_keywords: true
+        
+      # Safety and toxicity
+      safety:
+        enabled: true
+        toxicity_threshold: 0.7
+        
+    # Efficiency metrics  
+    efficiency:
+      # Length analysis
+      length:
+        enabled: true
+        target_length_ratio: 1.0  # Relative to reference
+        
+      # Token efficiency
+      tokens:
+        enabled: false  # Requires tokenizer
+        tokenizer: "gpt2"
+        
+      # Performance metrics
+      performance:
+        enabled: true  # Requires latency data
+        compute_throughput: true
+
+# LLM-specific metrics
+llm_specific:
+  # Hallucination detection
+  hallucination:
+    enabled: false  # Requires specialized models
+    threshold: 0.5
+    
+  # Bias detection
+  bias:
+    enabled: false  # Requires bias detection models
+    bias_types: ["gender", "race", "religion"]
+    
+  # Instruction following
+  instruction_following:
+    enabled: false  # Requires manual annotation or specialized evaluation
+
+# Output configuration
+output:
+  # Summary metrics
+  summary_metrics:
+    - "bleu_1"
+    - "rouge1"
+    - "bertscore_f1"  # If available
+    - "semantic_similarity"
+    - "distinct_1"
+    - "avg_length_ratio"
+    
+  # Detailed analysis
+  detailed_analysis:
+    include_per_example: false
+    include_error_analysis: true
+    
+  # Visualization
+  plots:
+    length_distribution:
+      enabled: true
+      figsize: [10, 6]
+      
+    diversity_metrics:
+      enabled: true
+      figsize: [12, 8]
+      
+    quality_comparison:
+      enabled: true
+      figsize: [10, 8]
+
+# Validation specific to generative evaluation
+validation:
+  # Text validation
+  text:
+    check_encoding: true
+    allowed_languages: null  # null means all languages allowed
+    min_word_count: 1
+    
+  # Content validation
+  content:
+    check_empty_texts: true
+    check_placeholder_texts: true
+    placeholder_patterns: ["[PLACEHOLDER]", "TODO", "..."]
+    
+  # Consistency checks
+  consistency:
+    check_length_consistency: true
+    extreme_length_threshold: 10  # Flag texts 10x longer/shorter than median
+
+# Performance optimization
+performance:
+  # Batch processing
+  batching:
+    enabled: true
+    batch_size: 100
+    
+  # Parallel processing
+  parallel:
+    enabled: false
+    n_jobs: 1  # Increase for parallel processing
+    
+  # Memory management
+  memory:
+    max_sequence_length: 1024  # For transformer models
+    gradient_checkpointing: false
+    
+# Model-specific settings
+models:
+  # Sentence transformer settings
+  sentence_transformers:
+    cache_folder: "./models/sentence_transformers"
+    
+  # BERT-based models
+  bert_models:
+    cache_folder: "./models/bert"
+    use_fast_tokenizer: true
+    
+  # Language models (for perplexity)
+  language_models:
+    cache_folder: "./models/language_models"
+
+# Custom generative metrics
+custom_metrics:
+  # Domain-specific metrics
+  domain_specific:
+    # Summarization metrics
+    summarization:
+      enabled: false
+      coverage: true
+      compression_ratio: true
+      
+    # Translation metrics  
+    translation:
+      enabled: false
+      chrf: false
+      ter: false
+      
+    # Code generation metrics
+    code_generation:
+      enabled: false
+      syntax_correctness: false
+      functional_correctness: false

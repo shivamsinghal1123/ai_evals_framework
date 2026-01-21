@@ -1,0 +1,198 @@
+# AI Evaluation Framework - Default Configuration
+# ==============================================
+
+# General Settings
+general:
+  framework_name: "AI Evaluation Framework"
+  version: "1.0.0"
+  debug_mode: false
+  log_level: "INFO"
+
+# Logging Configuration
+logging:
+  console_output: true
+  file_output: true
+  log_directory: "./logs"
+  log_filename_template: "evaluation_{timestamp}.log"
+  max_log_files: 10
+  log_rotation_size: "10MB"
+
+# Data Loading Settings
+data:
+  supported_formats: [".csv", ".json", ".xlsx", ".xls", ".parquet", ".pkl"]
+  default_encoding: "utf-8"
+  chunk_size: 10000
+  max_file_size: "1GB"
+  
+  # Data validation
+  validation:
+    check_missing_values: true
+    check_duplicates: true
+    min_samples: 1
+    
+  # Preprocessing
+  preprocessing:
+    handle_missing:
+      strategy: "drop"  # Options: "drop", "fill"
+      fill_value: ""
+    remove_duplicates: false
+    text_preprocessing:
+      lowercase: false
+      strip_whitespace: true
+      remove_extra_spaces: true
+
+# Classification Evaluation Settings
+classification:
+  # Column mappings
+  columns:
+    true_column: "y_true"
+    pred_column: "y_pred"
+    probability_columns: null  # Auto-detect if null
+  
+  # Metrics configuration
+  metrics:
+    average_methods: ["macro", "micro", "weighted"]
+    beta_values: [0.5, 2.0]
+    confidence_level: 0.95
+    
+  # Threshold analysis
+  threshold_analysis:
+    enabled: true
+    n_thresholds: 100
+  
+  # Visualization
+  visualization:
+    plot_confusion_matrix: true
+    plot_roc_curve: true
+    plot_pr_curve: true
+    save_plots: true
+
+# Generative AI Evaluation Settings
+generative:
+  # Column mappings
+  columns:
+    reference_column: "reference"
+    generated_column: "generated"
+    prompt_column: null
+    latency_column: null
+  
+  # Text processing
+  text_processing:
+    max_length: 10000
+    tokenization: "whitespace"  # Options: "whitespace", "nltk", "custom"
+  
+  # Metrics configuration
+  metrics:
+    # Text generation metrics
+    compute_bleu: true
+    bleu_max_n: 4
+    compute_rouge: true
+    compute_meteor: true
+    compute_bertscore: true
+    
+    # Semantic similarity
+    compute_semantic_similarity: true
+    sentence_model: "all-MiniLM-L6-v2"
+    
+    # BERTScore settings
+    bertscore_model: "microsoft/deberta-xlarge-mnli"
+    bertscore_device: "cpu"  # Options: "cpu", "cuda"
+    
+    # Diversity metrics
+    compute_diversity: true
+    max_ngram_diversity: 3
+    
+    # Performance metrics
+    compute_performance: true
+
+# Custom Metrics Settings
+custom_metrics:
+  enabled: true
+  auto_register_builtin: true
+  
+  # Business metrics
+  business_metrics:
+    enabled: true
+    cost_matrix: null  # Provide as nested list if needed
+  
+  # Fairness metrics
+  fairness_metrics:
+    enabled: true
+    protected_attributes: []
+
+# Output and Reporting Settings
+output:
+  # Console output
+  console:
+    enabled: true
+    width: 80
+    show_progress: true
+  
+  # File output
+  file_export:
+    enabled: true
+    output_directory: "./results"
+    filename_template: "evaluation_results_{timestamp}"
+    formats: ["csv", "json"]
+  
+  # Visualization
+  visualization:
+    enabled: true
+    style: "seaborn-v0_8"
+    figure_size: [10, 6]
+    dpi: 300
+    save_format: "png"
+    output_directory: "./plots"
+
+# Performance and Resource Settings
+performance:
+  # Memory management
+  memory:
+    max_memory_usage: "8GB"
+    chunk_processing: true
+    
+  # Parallel processing
+  parallel:
+    enabled: false
+    n_jobs: -1  # -1 for all available cores
+    
+  # Caching
+  cache:
+    enabled: true
+    cache_directory: "./cache"
+    max_cache_size: "1GB"
+
+# Validation Settings
+validation:
+  # Input validation
+  strict_validation: true
+  allow_missing_columns: false
+  
+  # Data quality checks
+  data_quality:
+    min_data_points: 10
+    max_missing_ratio: 0.1
+    check_label_distribution: true
+
+# Extension Settings
+extensions:
+  # Plugin system
+  plugins:
+    enabled: false
+    plugin_directory: "./plugins"
+    auto_load: true
+  
+  # External libraries
+  external_libs:
+    nltk_data_path: null
+    transformers_cache_dir: null
+
+# Environment Settings
+environment:
+  # Paths
+  base_directory: "."
+  temp_directory: "./temp"
+  
+  # Resources
+  random_seed: 42
+  deterministic: true

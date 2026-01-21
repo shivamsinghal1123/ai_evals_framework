@@ -1,0 +1,45 @@
+{
+  "text_generation_metrics": {
+    "bleu_1": 0.2823581968189999,
+    "bleu_2": 0.15509153668697342,
+    "bleu_3": 0.07818001002461952,
+    "bleu_4": 0.03956197354053907,
+    "rouge1": 0.41539877192051106,
+    "rouge2": 0.12252747252747251,
+    "rougeL": 0.3652315478402435,
+    "meteor": 0.3222453025155646
+  },
+  "semantic_metrics": {
+    "semantic_similarity_mean": 0.7784421563148498,
+    "semantic_similarity_std": 0.08870061430071711,
+    "coherence_score": 0.1347748354077339
+  },
+  "diversity_metrics": {
+    "distinct_1": 0.7843137254901961,
+    "distinct_2": 1.0,
+    "avg_vocabulary_size": 10.0,
+    "vocabulary_diversity": 0.8944271909999159,
+    "repetition_rate": 0.016666666666666666
+  },
+  "fluency_metrics": {
+    "avg_sentence_length": 8.6,
+    "sentence_length_variance": 1.0399999999999998,
+    "punctuation_ratio": 0.19103174603174602,
+    "capitalization_consistency": 1.0
+  },
+  "efficiency_metrics": {
+    "avg_reference_length": 16.6,
+    "avg_generated_length": 8.6,
+    "length_ratio": 0.5180722891566264,
+    "avg_reference_char_length": 130.8,
+    "avg_generated_char_length": 60.8,
+    "compression_ratio_mean": 0.5177777777777778,
+    "compression_ratio_std": 0.04567227594639287
+  },
+  "content_quality_metrics": {
+    "empty_response_rate": 0.0,
+    "question_response_rate": 0.0,
+    "word_overlap_ratio": 0.3523374613003096,
+    "novel_word_ratio": 0.3733333333333333
+  }
+}

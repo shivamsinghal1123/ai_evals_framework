@@ -1,0 +1,104 @@
+# ============================================================================
+# AI Evaluation Framework - Project Configuration File (pyproject.toml)
+# ============================================================================
+#
+# This file serves as the central configuration for the AI Evaluation Framework,
+# a modern Python package configuration following PEP 518/621 standards.
+#
+# PURPOSE:
+# - Defines package metadata (name, version, description, authors)
+# - Manages dependencies and optional development tools
+# - Configures build system for package installation
+# - Sets up development tooling (type checking, code analysis)
+# - Enables proper package distribution and installation
+#
+# USAGE:
+# 1. Install package in development mode: pip install -e .
+# 2. Install with dev dependencies: pip install -e ".[dev]"
+# 3. Build package: python -m build
+# 4. Install from PyPI (when published): pip install ai-evaluation-framework
+#
+# COMPONENTS:
+# - [build-system]: Defines how the package is built (setuptools + wheel)
+# - [project]: Core package metadata and runtime dependencies
+# - [project.optional-dependencies]: Development and testing tools
+# - [project.urls]: Project links for documentation and issues
+# - [tool.setuptools]: Package structure and file inclusion
+# - [tool.pyright]: Type checker configuration for VS Code/Pylance
+# ============================================================================
+
+# Build system configuration - defines tools needed to build the package
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]  # Modern setuptools with PEP 621 support
+build-backend = "setuptools.build_meta"   # Use setuptools as build backend
+
+# Core project metadata and dependencies
+[project]
+name = "ai-evaluation-framework"                                    # Package name on PyPI
+version = "1.0.0"                                                  # Semantic version number
+description = "A comprehensive framework for evaluating AI models" # Short description
+readme = "README.md"                                              # Long description file
+authors = [
+    {name = "AI Evaluation Team SS", email = "shivam.singhal@innovaccer.com"}     # Package maintainers
+]
+license = {text = "MIT"}                                          # License type
+classifiers = [                                                   # PyPI classifiers for discovery
+    "Development Status :: 4 - Beta",                            # Beta development status
+    "Intended Audience :: Developers",                           # Target audience
+    "License :: OSI Approved :: MIT License",                    # License classifier
+    "Programming Language :: Python :: 3.8",                    # Supported Python versions
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+requires-python = ">=3.8"                                        # Minimum Python version
+
+# Runtime dependencies - installed automatically with the package
+dependencies = [
+    "numpy>=1.21.0",        # Numerical computing arrays and operations
+    "pandas>=1.3.0",        # Data manipulation and analysis (DataFrames)
+    "scikit-learn>=1.0.0",  # Machine learning metrics and utilities
+    "matplotlib>=3.4.0",    # Plotting and visualization
+    "seaborn>=0.11.0",      # Statistical data visualization
+    "nltk>=3.6.0",          # Natural language processing for text metrics
+    "rouge-score>=0.0.4",   # Text summarization evaluation metrics
+    "PyYAML>=5.4.0",        # YAML configuration file parsing
+]
+
+# Optional dependencies for development and testing
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",  # Testing framework
+    "black",        # Code formatter
+    "flake8",       # Code linter
+    "mypy",         # Static type checker
+]
+
+# Project URLs for package metadata
+[project.urls]
+Homepage = "https://github.com/example/ai-evaluation-framework"   # Main project page
+Repository = "https://github.com/example/ai-evaluation-framework" # Source code repository
+Issues = "https://github.com/example/ai-evaluation-framework/issues" # Bug reports and feature requests
+
+# Setuptools configuration - defines package structure
+[tool.setuptools]
+# Packages to include in distribution - all src subdirectories
+packages = ["src", "src.core", "src.evaluators", "src.metrics", "src.output", "src.utils"]
+package-dir = {"" = "."}  # Root directory is current directory
+
+# Include Python files in package data
+[tool.setuptools.package-data]
+"src" = ["*.py"]           # Include all Python files in src
+"src.core" = ["*.py"]      # Core framework components
+"src.evaluators" = ["*.py"] # Model evaluator implementations
+"src.metrics" = ["*.py"]   # Metric calculation modules
+"src.output" = ["*.py"]    # Result output and reporting
+"src.utils" = ["*.py"]     # Utility functions and helpers
+
+# Pyright/Pylance type checker configuration for VS Code
+[tool.pyright]
+include = ["src", "examples", "tests"]  # Directories to type-check
+exclude = ["**/__pycache__"]            # Exclude compiled Python files
+extraPaths = ["src"]                    # Additional paths for import resolution
+pythonVersion = "3.14"                  # Target Python version for type checking
+pythonPlatform = "Darwin"               # Target platform (macOS in this case)
